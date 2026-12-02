@@ -1,0 +1,60 @@
+# päivittää follow-counts.jsonin kerran päivässä, selain lukee vain sen eikä kutsu ulkoisia rajapintoja
+# youtube tarvitsee repon secretin YT_API_KEY (YouTube Data API v3), ilman sitä vanha luku jää
+name: Seuraajamäärät
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: follow-counts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hae luvut
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          # vain numero kelpaa, muuten vanha arvo jää
+          num() { [[ "$1" =~ ^[0-9]+$ ]] && echo "$1" || echo null; }
+
+          twitch=$(curl -fsS --max-time 20 https://decapi.me/twitch/followcount/tinkes_ || true)
+          github=$(curl -fsS --max-time 20 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/users/T-i-n-k-e-s | jq -r '.followers' || true)
+          youtube=""
+          if [ -n "$YT_API_KEY" ]; then
+            youtube=$(curl -fsS --max-time 20 "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=UCF9sfCh1XxTRhh9iUNnGYiQ&key=$YT_API_KEY" | jq -r '.items[0].statistics.subscriberCount // empty' || true)
+          fi
+          echo "twitch=$twitch github=$github youtube=$youtube"
+
+          jq --argjson t "$(num "$twitch")" --argjson y "$(num "$youtube")" --argjson g "$(num "$github")" \
+            '.twitch = ($t // .twitch) | .youtube = ($y // .youtube) | .github = ($g // .github)' \
+            follow-counts.json > new.json
+
+          # updatedAt vaihtuu vain kun joku luku muuttui, ettei joka päivä tule turhaa committia
+          if [ "$(jq -S 'del(.updatedAt)' new.json)" != "$(jq -S 'del(.updatedAt)' follow-counts.json)" ]; then
+            jq --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '.updatedAt = $now' new.json > follow-counts.json
+          fi
+          rm new.json
+
+      - name: Committaa ja julkaise jos muuttui
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- follow-counts.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add follow-counts.json
+          git commit -m "Seuraajamäärät päivitetty"
+          git push
+          # github.tokenilla tehty push ei käynnistä pages-buildia, joten pyydetään se erikseen
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

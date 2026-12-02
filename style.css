@@ -5,6 +5,36 @@
   font-display: swap;
 }
 
+/* archivo ja kalam omalta palvelimelta, latin + latin-ext (ääkköset latinissa) */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("fonts/kalam-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("fonts/kalam-latin-ext-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
   --bg: #111c44;
   --bg-2: #1b2858;
@@ -188,7 +218,7 @@ figure { margin: 0; }
   padding-bottom: 22px;
 }
 .topnav a { color: var(--text); text-decoration: none; }
-.topnav-name { font-weight: 800; font-stretch: 115%; }
+.topnav-name { font-weight: 800; }
 
 .topnav-links { display: flex; align-items: center; gap: 28px; font-size: var(--step--1); }
 .topnav-links > a { color: var(--muted); }
@@ -214,19 +244,11 @@ figure { margin: 0; }
   padding-bottom: 80px;
 }
 
-.hero-logo-wrap { position: relative; }
 .hero-logo { width: 340px; height: 340px; margin: -30px 0 -30px -50px; }
-.hero-logo-wrap .note {
-  position: absolute;
-  right: 18px;
-  bottom: 22px;
-  transform: rotate(-8deg);
-}
 
 .hero h1 {
   font-size: clamp(3.8rem, 11vw, 8rem);
   font-weight: 800;
-  font-stretch: 125%;
   letter-spacing: -0.02em;
   line-height: 0.9;
   margin-bottom: 22px;
@@ -292,9 +314,12 @@ figure { margin: 0; }
 main { position: relative; }
 
 .block { padding: 64px 0; }
+/* ankkurihyppy ei jää tarttuvan yläpalkin alle */
+#linkit { scroll-margin-top: 80px; }
 
 .block-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
@@ -307,7 +332,6 @@ main { position: relative; }
   display: inline-block;
   font-size: var(--step-3);
   font-weight: 800;
-  font-stretch: 118%;
   letter-spacing: -0.01em;
   z-index: 0;
 }
@@ -392,7 +416,7 @@ main { position: relative; }
   filter: url(#rough);
 }
 
-.project h3 { font-size: var(--step-1); font-weight: 800; font-stretch: 112%; }
+.project h3 { font-size: var(--step-1); font-weight: 800; }
 .project p { margin: 0; color: var(--muted); max-width: 54ch; }
 
 .status { font-size: var(--step--1); font-weight: 700; white-space: nowrap; text-align: right; }
@@ -402,7 +426,7 @@ a.status { color: var(--purple); }
 /* työkalut + linkit */
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 64px;
 }
 
@@ -414,6 +438,7 @@ a.status { color: var(--purple); }
 .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .links a {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 12px;
   padding: 14px 18px;
@@ -424,7 +449,7 @@ a.status { color: var(--purple); }
 .links a:hover::before { border-color: var(--purple); }
 .links a:hover .link-name { color: var(--purple); }
 
-.link-name { font-weight: 800; font-size: var(--step-1); font-stretch: 112%; min-width: 120px; }
+.link-name { font-weight: 800; font-size: var(--step-1); min-width: 120px; }
 .link-handle { color: var(--muted); }
 .count { margin-left: auto; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -437,11 +462,20 @@ a.status { color: var(--purple); }
 }
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding-top: 22px;
   padding-bottom: 22px;
 }
+
+/* tietosuoja oikeaan reunaan, auki ollessa omalle rivilleen */
+.privacy { margin-left: auto; }
+.privacy[open] { flex-basis: 100%; margin-left: 0; }
+.privacy summary { cursor: pointer; }
+.privacy summary:hover { color: var(--text); }
+.privacy-body { max-width: 72ch; }
+.privacy-body p { margin: 10px 0 0; }
 
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 0; padding-bottom: 64px; }
@@ -451,15 +485,24 @@ a.status { color: var(--purple); }
   .videos { grid-template-columns: 1fr; }
   .project { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .project p { grid-column: 1 / -1; grid-row: 2; }
-  .split { grid-template-columns: 1fr; gap: 48px; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 }
 
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }
-  .topnav-links > a:not(.nav-live) { display: none; }
+  /* navi kahdelle riville: logo ja kieli ylös, linkit alle */
+  .topnav { flex-wrap: wrap; justify-content: flex-start; column-gap: 18px; row-gap: 4px; }
+  .topnav-links { display: contents; }
+  .topnav .lang { order: 1; margin-left: auto; }
+  .topnav::after { content: ""; order: 2; flex-basis: 100%; }
+  .topnav-links > a { order: 3; }
+  section[id] { scroll-margin-top: 56px; }
+  #linkit { scroll-margin-top: 108px; }
   .block { padding: 48px 0; }
   .block-head h2 { font-size: var(--step-2); }
   .video-small { grid-template-columns: 130px 1fr; }
+  /* pitkä nimi rivittyy ikonin viereen eikä sen alle */
+  .link-name { width: min-content; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -480,7 +523,6 @@ a.status { color: var(--purple); }
 .page-head h1 {
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   font-weight: 800;
-  font-stretch: 122%;
   letter-spacing: -0.02em;
   line-height: 0.95;
 }
@@ -496,13 +538,25 @@ a.status { color: var(--purple); }
 .stream-player, .stream-chat { background: var(--bg-2); border-radius: 6px; }
 .stream iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 6px; }
 
-.stream-fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  font-weight: 700;
+/* lataa-nappi ja chatin tyhjä tila keskelle laatikkoa */
+.stream-load,
+.stream-empty {
+  position: absolute;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 32px);
+  margin: auto;
+  text-align: center;
 }
+.stream-load {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.stream-empty { color: var(--muted); font-size: var(--step--1); }
 
 .video-grid {
   display: grid;
@@ -537,6 +591,7 @@ a.status { color: var(--purple); }
 @media (max-width: 860px) {
   .stream { grid-template-columns: 1fr; }
   .stream-chat { height: 420px; }
+  .stream-chat:has(> .stream-empty) { height: 72px; }
   .video-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

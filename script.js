@@ -1,4 +1,5 @@
 // uusimmat videot, uusin aina ekaks
+// uusi video: lisää id tähän ja kuva thumbs/<id>.webp (16:9, 640 px leveä, ylin 1280 px)
 const videos = [
   { id: "dOm6UgRPkTs", title: "ABSOLUUTTINEN SINEMAKOLLAASI aka. Burana Tommi Kollaasi", date: { fi: "syyskuu 2026", en: "September 2026" } },
   { id: "cE69i6P-0Ng", title: "Brawlhalla Paska Montage - Jaeyun",                     date: { fi: "elokuu 2026",  en: "August 2026" } },
@@ -9,7 +10,25 @@ const videos = [
 ];
 
 const LANG_KEY = "tinkes-lang";
-let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "fi";
+
+// localstorage voi olla estetty, silloin kieli on fi eikä mitään tallenneta
+function getLang() {
+  try {
+    return localStorage.getItem(LANG_KEY) === "en" ? "en" : "fi";
+  } catch {
+    return "fi";
+  }
+}
+
+function saveLang() {
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    // ei tallenneta
+  }
+}
+
+let lang = getLang();
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -20,10 +39,10 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 // videot (vain videot.html)
-function videoHtml(v, cls, quality) {
+function videoHtml(v, cls) {
   return `
     <a class="video ${cls}" href="https://www.youtube.com/watch?v=${v.id}" data-id="${v.id}" target="_blank" rel="noopener">
-      <span class="thumb sketch"><img src="https://i.ytimg.com/vi/${v.id}/${quality}.jpg" alt="" loading="lazy"></span>
+      <span class="thumb sketch"><img src="thumbs/${v.id}.webp" alt="" loading="lazy"></span>
       <span>
         <span class="video-title">${v.title}</span>
         <span class="video-date">${v.date[lang]}</span>
@@ -38,22 +57,16 @@ function renderVideos() {
   // eka isona, kolme sivuun, loput gridiin
   const [first, ...rest] = videos;
   list.innerHTML =
-    videoHtml(first, "video-featured", "maxresdefault") +
-    `<div class="video-side">${rest.slice(0, 3).map(v => videoHtml(v, "video-small", "mqdefault")).join("")}</div>`;
+    videoHtml(first, "video-featured") +
+    `<div class="video-side">${rest.slice(0, 3).map(v => videoHtml(v, "video-small")).join("")}</div>`;
 
   const grid = document.getElementById("videoGrid");
   const older = rest.slice(3);
   if (grid && older.length) {
-    grid.innerHTML = older.map(v => videoHtml(v, "video-card", "hqdefault")).join("");
+    grid.innerHTML = older.map(v => videoHtml(v, "video-card")).join("");
   } else if (grid) {
     grid.closest("section").hidden = true;
   }
-
-  // kaikilla ei oo maxres kuvaa
-  const featuredImg = list.querySelector(".video-featured img");
-  featuredImg.addEventListener("error", () => {
-    featuredImg.src = `https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`;
-  }, { once: true });
 }
 
 // video aukee sivulla, ctrl/cmd-klikki avaa youtubessa
@@ -77,13 +90,16 @@ if (player) {
 }
 
 // twitch player + chat, parent pitää olla sivun oma domain
+// twitch latautuu vasta klikkauksesta
 const streamPlayer = document.getElementById("streamPlayer");
 
-if (streamPlayer && location.hostname) {
-  const host = location.hostname;
-  streamPlayer.innerHTML = `<iframe src="https://player.twitch.tv/?channel=tinkes_&parent=${host}&muted=true" title="Twitch" allowfullscreen></iframe>`;
-  document.getElementById("streamChat").innerHTML =
-    `<iframe src="https://www.twitch.tv/embed/tinkes_/chat?parent=${host}&darkpopout" title="Twitch chat"></iframe>`;
+if (streamPlayer) {
+  streamPlayer.querySelector("[data-load]").addEventListener("click", () => {
+    const host = location.hostname;
+    streamPlayer.innerHTML = `<iframe src="https://player.twitch.tv/?channel=tinkes_&parent=${host}&muted=true" title="Twitch" allowfullscreen></iframe>`;
+    document.getElementById("streamChat").innerHTML =
+      `<iframe src="https://www.twitch.tv/embed/tinkes_/chat?parent=${host}&darkpopout" title="Twitch chat"></iframe>`;
+  });
 }
 
 // seuraajat
@@ -117,7 +133,7 @@ function applyLang(newLang) {
   document.querySelectorAll("[data-count-source]").forEach(renderCount);
   renderVideos();
   if (document.getElementById("liveStatus").textContent) renderLive();
-  localStorage.setItem(LANG_KEY, lang);
+  saveLang();
 }
 
 document.querySelectorAll(".lang button").forEach(btn => {
@@ -126,35 +142,20 @@ document.querySelectorAll(".lang button").forEach(btn => {
 
 applyLang(lang);
 
-// twitch + github suoraan, yt + insta follow-counts.jsonista
-document.querySelectorAll("[data-count-source]").forEach(async el => {
-  const [source, id] = el.dataset.countSource.split(":");
-  if (source === "static") return;
-  try {
-    let count;
-    if (source === "twitch") {
-      const res = await fetch(`https://decapi.me/twitch/followcount/${id}`);
-      count = Number((await res.text()).trim());
-    } else if (source === "github") {
-      const res = await fetch(`https://api.github.com/users/${id}`);
-      count = (await res.json()).followers;
-    }
-    showCount(el, count);
-  } catch {
-    el.remove();
-  }
-});
-
-if (document.querySelector('[data-count-source^="static:"]')) {
+// kaikki luvut follow-counts.jsonista, github action päivittää sen kerran päivässä
+if (document.querySelector("[data-count-source]")) {
   fetch("follow-counts.json")
-    .then(res => res.json())
+    .then(res => {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    })
     .then(data => {
-      document.querySelectorAll('[data-count-source^="static:"]').forEach(el => {
-        showCount(el, data[el.dataset.countSource.split(":")[1]]);
+      document.querySelectorAll("[data-count-source]").forEach(el => {
+        showCount(el, data[el.dataset.countSource]);
       });
     })
     .catch(() => {
-      document.querySelectorAll('[data-count-source^="static:"]').forEach(el => el.remove());
+      document.querySelectorAll("[data-count-source]").forEach(el => el.remove());
     });
 }
 
@@ -171,13 +172,22 @@ function renderLive() {
     el.textContent = lang === "en" ? "Offline right now" : "Ei livenä nyt";
     el.classList.remove("is-live");
   }
+
+  // lataa-napissa näkyy live-teksti, tekstit on html:ssä data-en:llä
+  const loadBtn = document.querySelector("#streamPlayer [data-load]");
+  if (loadBtn) {
+    const [offline, live] = loadBtn.children;
+    offline.hidden = !!liveUptime;
+    live.hidden = !liveUptime;
+  }
 }
 
 (async () => {
   try {
     const res = await fetch("https://decapi.me/twitch/uptime/tinkes_");
     const uptime = (await res.text()).trim();
-    if (!/offline|error/i.test(uptime)) liveUptime = uptime;
+    // vain decapin aikamuoto on live, virheet ja rate limit = ei live
+    if (res.ok && /^\d+ (day|hour|minute|second)/i.test(uptime)) liveUptime = uptime;
     renderLive();
   } catch {
     // ei yhteyttä

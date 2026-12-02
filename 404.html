@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sivua ei löytynyt - Tinkes</title>
+  <meta name="robots" content="noindex">
+  <!-- github pages näyttää tämän kaikissa puuttuvissa osoitteissa, siksi polut alkaa /-merkillä -->
+  <link rel="icon" href="/Icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- käsin piirretty viiva -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
+    </filter>
+  </svg>
+
+  <div class="topbar" id="topbar">
+    <nav class="topnav wrap">
+      <a href="/" class="topnav-name"><img src="/Icon.svg" alt="" width="34" height="34">tinkes.fi</a>
+      <div class="topnav-links">
+        <a href="/">Etusivu</a>
+        <a href="/videot.html">Videot ja striimit</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <div class="page-head wrap">
+      <img src="/Icon.svg" alt="Tinkes logo" width="120" height="120">
+      <div>
+        <h1>404</h1>
+        <p class="hero-role">Sivua ei löytynyt. <span lang="en">Page not found.</span></p>
+        <p class="note arrow">linkki meni rikki</p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="/"><span>Etusivulle / <span lang="en">Home</span></span></a>
+          <a class="btn btn-line" href="/videot.html">Videot ja striimit</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <img src="/Icon.svg" alt="" width="48" height="48">
+      <span>&copy; Tinkes</span>
+    </div>
+  </footer>
+
+</body>
+</html>

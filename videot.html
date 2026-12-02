@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Videot ja striimit - Tinkes</title>
   <meta name="description" content="Mun striimit ja YouTube-videot samassa paikassa.">
-  <link rel="icon" href="Icon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://tinkes.fi/videot.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:title" content="Videot ja striimit - Tinkes">
+  <meta property="og:description" content="Mun striimit ja YouTube-videot samassa paikassa.">
+  <meta property="og:url" content="https://tinkes.fi/videot.html">
+  <meta property="og:image" content="https://tinkes.fi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tinkes-logo ja teksti tinkes.fi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="Icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-videos">
@@ -23,7 +32,7 @@
 
   <div class="topbar" id="topbar">
     <nav class="topnav wrap">
-      <a href="index.html" class="topnav-name"><img src="Icon.png" alt="" width="34" height="34">tinkes.fi</a>
+      <a href="index.html" class="topnav-name"><img src="Icon.svg" alt="" width="34" height="34">tinkes.fi</a>
       <div class="topnav-links">
         <a href="index.html" data-en="Home">Etusivu</a>
         <a href="videot.html" aria-current="page" data-en="Videos and streams">Videot ja striimit</a>
@@ -39,12 +48,12 @@
   <header>
 
     <div class="page-head wrap">
-      <img src="Icon.png" alt="Tinkes logo" width="120" height="120" onerror="this.onerror=null;this.src='https://tinkes.fi/Icon.png'">
+      <img src="Icon.svg" alt="Tinkes logo" width="120" height="120">
       <div>
         <h1 data-en="Videos and streams">Videot ja striimit</h1>
         <div class="hero-actions">
-          <a class="btn btn-main" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener"><img src="Sosiaalinenmedia Icons/twitch.png" alt=""><span data-en="Follow on Twitch">Seuraa Twitchissä</span></a>
-          <a class="btn btn-line" href="https://www.youtube.com/@_tinkes_?sub_confirmation=1" target="_blank" rel="noopener"><img src="Sosiaalinenmedia Icons/youtube.png" alt=""><span data-en="Subscribe on YouTube">Tilaa YouTubessa</span></a>
+          <a class="btn btn-main" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener"><img src="Sosiaalinenmedia Icons/twitch.webp" alt=""><span data-en="Follow on Twitch">Seuraa Twitchissä</span></a>
+          <a class="btn btn-line" href="https://www.youtube.com/@_tinkes_?sub_confirmation=1" target="_blank" rel="noopener"><img src="Sosiaalinenmedia Icons/youtube.webp" alt=""><span data-en="Subscribe on YouTube">Tilaa YouTubessa</span></a>
           <span class="live-status" id="liveStatus"></span>
         </div>
       </div>
@@ -60,9 +69,14 @@
       </div>
       <div class="stream">
         <div class="stream-player sketch" id="streamPlayer">
-          <a class="stream-fallback" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener" data-en="Watch on Twitch">Katso Twitchissä</a>
+          <button type="button" class="btn btn-main stream-load" data-load>
+            <span data-en="Load stream (Twitch will see your IP address)">Lataa striimi (Twitch näkee IP-osoitteesi)</span>
+            <span hidden data-en="Live now, load stream (Twitch will see your IP address)">Live nyt, lataa striimi (Twitch näkee IP-osoitteesi)</span>
+          </button>
         </div>
-        <div class="stream-chat sketch" id="streamChat"></div>
+        <div class="stream-chat sketch" id="streamChat">
+          <p class="stream-empty" data-en="Chat loads with the stream">Chat latautuu striimin mukana</p>
+        </div>
       </div>
     </section>
 
@@ -93,8 +107,18 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <img src="Icon.png" alt="" width="48" height="48" onerror="this.onerror=null;this.src='https://tinkes.fi/Icon.png'">
+      <img src="Icon.svg" alt="" width="48" height="48">
       <span>&copy; <span id="year"></span> Tinkes</span>
+      <details class="privacy">
+        <summary data-en="Privacy">Tietosuoja</summary>
+        <div class="privacy-body">
+          <p><span data-en="This site is run by Rasmus (Tinkes). Contact:">Sivua ylläpitää Rasmus (Tinkes). Yhteydenotot:</span> <a href="https://www.instagram.com/_tinkes_/" target="_blank" rel="noopener">Instagram @_tinkes_</a> <span data-en="or">tai</span> <a href="mailto:rasmus.e.o.salminen@gmail.com">rasmus.e.o.salminen@gmail.com</a></p>
+          <p data-en="The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes.">Sivu on GitHub Pagesissa. GitHub tallentaa kävijöiden IP-osoitteet lokeihinsa tietoturvasyistä.</p>
+          <p data-en="When a page opens, your browser fetches the Twitch live status from decapi.me, so decapi.me sees your IP address.">Kun sivu avautuu, selaimesi hakee Twitch-live-tilan palvelusta decapi.me, joten decapi.me näkee IP-osoitteesi.</p>
+          <p data-en="On the videos page, the Twitch stream only loads when you press Load stream, and a YouTube video (youtube-nocookie.com) only when you open it. Twitch's and YouTube's own policies apply then.">Videot-sivulla Twitch-striimi latautuu vasta, kun painat Lataa striimi -nappia, ja YouTube-video (youtube-nocookie.com) vasta, kun avaat sen. Silloin niihin pätevät Twitchin ja YouTuben omat käytännöt.</p>
+          <p data-en="Your language choice (fi/en) is saved in your browser's localStorage under the key tinkes-lang. It never leaves your browser. The site sets no cookies and uses no analytics.">Kielivalinta (fi/en) tallentuu selaimesi localStorageen avaimella tinkes-lang. Se ei lähde selaimestasi minnekään. Sivu ei aseta evästeitä eikä käytä analytiikkaa.</p>
+        </div>
+      </details>
     </div>
   </footer>
 

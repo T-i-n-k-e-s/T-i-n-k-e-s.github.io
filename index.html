@@ -5,11 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tinkes</title>
   <meta name="description" content="Moro, oon Tinkes. Täältä löytyy mun videot, striimit ja projektit.">
+  <link rel="canonical" href="https://tinkes.fi/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:title" content="Tinkes">
+  <meta property="og:description" content="Moro, oon Tinkes. Täältä löytyy mun videot, striimit ja projektit.">
+  <meta property="og:url" content="https://tinkes.fi/">
+  <meta property="og:image" content="https://tinkes.fi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tinkes-logo ja teksti tinkes.fi">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="Icon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="Icon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -50,7 +59,7 @@
         <p class="hero-role" data-en="Rasmus, 18. Software development student, streamer and occasional video maker from Pirkanmaa.">Rasmus, 18. Ohjelmistokehityksen opiskelija, striimaaja ja satunnainen videontekijä Pirkanmaalta.</p>
         <p class="hero-body" data-en="I study software development as a dual-degree student, so coding and high school at the same time. In my free time I play, stream when I have the energy and put random stuff on YouTube. No quality promised.">Opiskelen ohjelmistokehitystä kaksoistutkintolaisena, eli koodailu ja lukio yhtä aikaa. Vapaa-ajalla pelaan, striimaan kun jaksaa ja väännän YouTubeen random sälää. Laatua ei luvata.</p>
         <div class="hero-actions">
-          <a class="btn btn-main" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener"><img src="Sosiaalinenmedia Icons/twitch.png" alt=""><span data-en="Twitch channel">Twitch-kanava</span></a>
+          <a class="btn btn-main" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener"><img src="Sosiaalinenmedia Icons/twitch.webp" alt=""><span data-en="Twitch channel">Twitch-kanava</span></a>
           <a class="btn btn-line" href="videot.html" data-en="Videos and streams">Videot ja striimit</a>
           <span class="live-status" id="liveStatus"></span>
         </div>
@@ -97,11 +106,11 @@
       <div id="linkit">
         <div class="block-head"><h2 data-en="Find me">Löydät mut</h2></div>
         <ul class="links">
-          <li><a class="sketch" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/twitch.png" alt=""><span class="link-name">Twitch</span><span class="link-handle">tinkes_</span><span class="count" data-count-source="twitch:tinkes_"></span></a></li>
-          <li><a class="sketch" href="https://www.youtube.com/@_tinkes_" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/youtube.png" alt=""><span class="link-name">YouTube</span><span class="link-handle">@_tinkes_</span><span class="count" data-count-source="static:youtube"></span></a></li>
-          <li><a class="sketch" href="https://www.instagram.com/_tinkes_/" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/instagram.png" alt=""><span class="link-name">Instagram</span><span class="link-handle">@_tinkes_</span><span class="count" data-count-source="static:instagram"></span></a></li>
-          <li><a class="sketch" href="https://github.com/T-i-n-k-e-s" target="_blank" rel="noopener"><img class="link-icon icon-invert" src="Sosiaalinenmedia Icons/github.png" alt=""><span class="link-name">GitHub</span><span class="link-handle">T-i-n-k-e-s</span><span class="count" data-count-source="github:T-i-n-k-e-s"></span></a></li>
-          <li><a class="sketch" href="https://github.com/Tinkes-Productions" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/tinkes-productions.png" alt=""><span class="link-name">Tinkes Productions</span><span class="link-handle">GitHub org</span></a></li>
+          <li><a class="sketch" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/twitch.webp" alt=""><span class="link-name">Twitch</span><span class="link-handle">tinkes_</span><span class="count" data-count-source="twitch"></span></a></li>
+          <li><a class="sketch" href="https://www.youtube.com/@_tinkes_" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/youtube.webp" alt=""><span class="link-name">YouTube</span><span class="link-handle">@_tinkes_</span><span class="count" data-count-source="youtube"></span></a></li>
+          <li><a class="sketch" href="https://www.instagram.com/_tinkes_/" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/instagram.webp" alt=""><span class="link-name">Instagram</span><span class="link-handle">@_tinkes_</span></a></li>
+          <li><a class="sketch" href="https://github.com/T-i-n-k-e-s" target="_blank" rel="noopener"><img class="link-icon icon-invert" src="Sosiaalinenmedia Icons/github.webp" alt=""><span class="link-name">GitHub</span><span class="link-handle">T-i-n-k-e-s</span><span class="count" data-count-source="github"></span></a></li>
+          <li><a class="sketch" href="https://github.com/Tinkes-Productions" target="_blank" rel="noopener"><img class="link-icon" src="Sosiaalinenmedia Icons/tinkes-productions.webp" alt=""><span class="link-name">Tinkes Productions</span><span class="link-handle">GitHub org</span></a></li>
         </ul>
       </div>
     </section>
@@ -112,6 +121,16 @@
     <div class="wrap footer-inner">
       <img src="Icon.svg" alt="" width="48" height="48">
       <span>&copy; <span id="year"></span> Tinkes</span>
+      <details class="privacy">
+        <summary data-en="Privacy">Tietosuoja</summary>
+        <div class="privacy-body">
+          <p><span data-en="This site is run by Rasmus (Tinkes). Contact:">Sivua ylläpitää Rasmus (Tinkes). Yhteydenotot:</span> <a href="https://www.instagram.com/_tinkes_/" target="_blank" rel="noopener">Instagram @_tinkes_</a> <span data-en="or">tai</span> <a href="mailto:rasmus.e.o.salminen@gmail.com">rasmus.e.o.salminen@gmail.com</a></p>
+          <p data-en="The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes.">Sivu on GitHub Pagesissa. GitHub tallentaa kävijöiden IP-osoitteet lokeihinsa tietoturvasyistä.</p>
+          <p data-en="When a page opens, your browser fetches the Twitch live status from decapi.me, so decapi.me sees your IP address.">Kun sivu avautuu, selaimesi hakee Twitch-live-tilan palvelusta decapi.me, joten decapi.me näkee IP-osoitteesi.</p>
+          <p data-en="On the videos page, the Twitch stream only loads when you press Load stream, and a YouTube video (youtube-nocookie.com) only when you open it. Twitch's and YouTube's own policies apply then.">Videot-sivulla Twitch-striimi latautuu vasta, kun painat Lataa striimi -nappia, ja YouTube-video (youtube-nocookie.com) vasta, kun avaat sen. Silloin niihin pätevät Twitchin ja YouTuben omat käytännöt.</p>
+          <p data-en="Your language choice (fi/en) is saved in your browser's localStorage under the key tinkes-lang. It never leaves your browser. The site sets no cookies and uses no analytics.">Kielivalinta (fi/en) tallentuu selaimesi localStorageen avaimella tinkes-lang. Se ei lähde selaimestasi minnekään. Sivu ei aseta evästeitä eikä käytä analytiikkaa.</p>
+        </div>
+      </details>
     </div>
   </footer>
 
