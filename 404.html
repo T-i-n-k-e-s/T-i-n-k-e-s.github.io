@@ -7,13 +7,15 @@
   <meta name="robots" content="noindex">
   <!-- github pages näyttää tämän kaikissa puuttuvissa osoitteissa, siksi polut alkaa /-merkillä -->
   <link rel="icon" href="/Icon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/Icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/Icon.png">
   <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
   <!-- käsin piirretty viiva -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
     <filter id="rough">
       <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="4" result="noise"/>
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
@@ -24,8 +26,9 @@
     <nav class="topnav wrap">
       <a href="/" class="topnav-name"><img src="/Icon.svg" alt="" width="34" height="34">tinkes.fi</a>
       <div class="topnav-links">
-        <a href="/">Etusivu</a>
-        <a href="/videot.html">Videot ja striimit</a>
+        <a href="/videot.html">Videot</a>
+        <a href="/thief-coop.html">Thief Coop</a>
+        <a href="/setup.html">Setup</a>
       </div>
     </nav>
   </div>

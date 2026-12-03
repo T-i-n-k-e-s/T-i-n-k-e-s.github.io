@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thief Coop - Tinkes</title>
+  <meta name="description" content="Thief Coop, co-op-modi Thief Simulatoriin. Tekijät Tinkes ja Sinerla Development.">
+  <link rel="canonical" href="https://tinkes.fi/thief-coop.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:title" content="Thief Coop - Tinkes">
+  <meta property="og:description" content="Thief Coop, co-op-modi Thief Simulatoriin. Tekijät Tinkes ja Sinerla Development.">
+  <meta property="og:url" content="https://tinkes.fi/thief-coop.html">
+  <meta property="og:image" content="https://tinkes.fi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tinkes-logo ja teksti tinkes.fi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="Icon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="Icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="Icon.png">
+  <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- käsin piirretty viiva -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
+    </filter>
+  </svg>
+
+  <div class="topbar" id="topbar">
+    <nav class="topnav wrap">
+      <a href="index.html" class="topnav-name"><img src="Icon.svg" alt="" width="34" height="34">tinkes.fi</a>
+      <div class="topnav-links">
+        <a href="videot.html" data-en="Videos">Videot</a>
+        <a href="thief-coop.html" aria-current="page">Thief Coop</a>
+        <a href="setup.html">Setup</a>
+        <a class="nav-live" id="navLive" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener" hidden data-en="Live now">Live nyt</a>
+        <span class="lang" role="group" aria-label="Kieli / Language">
+          <button type="button" data-lang="fi" aria-pressed="true">FI</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </div>
+    </nav>
+  </div>
+
+  <header>
+
+    <div class="page-head wrap">
+      <img src="Icon.svg" alt="Tinkes logo" width="120" height="120">
+      <div>
+        <h1>Thief Coop</h1>
+        <p class="note note-purple arrow" data-en="in progress">työn alla</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="block prose">
+      <p class="lead" data-en="A co-op mod for Thief Simulator. I'm making it together with Sinerla Development.">Co-op-modi Thief Simulatoriin. Teen sitä yhdessä Sinerla Developmentin kanssa.</p>
+
+      <h2 data-en="What is it">Mikä se on</h2>
+      <p data-en="Thief Simulator is a single-player game. Thief Coop adds multiplayer, so you can do the jobs with a friend.">Thief Simulator on yksinpeli. Thief Coop tuo siihen moninpelin, niin keikalle voi lähteä kaverin kanssa.</p>
+
+      <h2 data-en="Status">Tilanne</h2>
+      <p data-en="The mod is in progress. It will be released on GitHub with a trailer once it has been playtested.">Modi on työn alla. Se julkaistaan GitHubissa trailerin kanssa, kun se on testipelattu.</p>
+      <!-- kuvat: lisää kuvakaappaukset kansioon thief-coop/ (webp, 16:9) ja tähän <img src="thief-coop/kuva.webp" alt="..." width="1280" height="720" loading="lazy"> -->
+      <!-- julkaisun jälkeen: latauslinkki ja asennusohje tähän -->
+
+      <h2 data-en="Made by">Tekijät</h2>
+      <ul class="credits">
+        <li>Tinkes</li>
+        <li><a href="https://github.com/Sinerla-Development" target="_blank" rel="noopener">Sinerla Development</a></li>
+      </ul>
+
+      <p class="disclaimer" data-en="Thief Coop is an unofficial fan mod. It is not made, supported or endorsed by the makers of Thief Simulator. Thief Simulator is a trademark of its owners.">Thief Coop on epävirallinen fanimodi. Se ei ole Thief Simulatorin tekijöiden tekemä, tukema tai hyväksymä. Thief Simulator on omistajiensa tavaramerkki.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <img src="Icon.svg" alt="" width="48" height="48">
+      <span>&copy; <span id="year"></span> Tinkes</span>
+      <details class="privacy">
+        <summary data-en="Privacy">Tietosuoja</summary>
+        <div class="privacy-body">
+          <p><span data-en="This site is run by Rasmus (Tinkes). Contact:">Sivua ylläpitää Rasmus (Tinkes). Yhteydenotot:</span> <a href="https://www.instagram.com/_tinkes_/" target="_blank" rel="noopener">Instagram @_tinkes_</a> <span data-en="or">tai</span> <a href="mailto:rasmus.e.o.salminen@gmail.com">rasmus.e.o.salminen@gmail.com</a></p>
+          <p data-en="The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes.">Sivu on GitHub Pagesissa. GitHub tallentaa kävijöiden IP-osoitteet lokeihinsa tietoturvasyistä.</p>
+          <p data-en="When a page opens, your browser fetches the Twitch live status from decapi.me, so decapi.me sees your IP address. Follower counts, the video list and the last stream time are fetched on GitHub's servers, not by your browser.">Kun sivu avautuu, selaimesi hakee Twitch-live-tilan palvelusta decapi.me, joten decapi.me näkee IP-osoitteesi. Seuraajamäärät, videolista ja viimeisin striimiaika haetaan GitHubin palvelimilla, ei selaimellasi.</p>
+          <p data-en="A YouTube video (youtube-nocookie.com) only loads when you open it, and the Twitch stream on the videos page only when you press Load stream. Twitch's and YouTube's own policies apply then.">YouTube-video (youtube-nocookie.com) latautuu vasta, kun avaat sen, ja Twitch-striimi videot-sivulla vasta, kun painat Lataa striimi -nappia. Silloin niihin pätevät Twitchin ja YouTuben omat käytännöt.</p>
+          <p data-en="Your language choice (fi/en) is saved in your browser's localStorage under the key tinkes-lang. It never leaves your browser. The site sets no cookies and uses no analytics.">Kielivalinta (fi/en) tallentuu selaimesi localStorageen avaimella tinkes-lang. Se ei lähde selaimestasi minnekään. Sivu ei aseta evästeitä eikä käytä analytiikkaa.</p>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

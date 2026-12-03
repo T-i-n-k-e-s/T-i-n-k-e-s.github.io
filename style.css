@@ -102,6 +102,8 @@ a { color: var(--purple); text-underline-offset: 3px; }
 
 h1, h2, h3 { margin: 0; line-height: 1.1; }
 figure { margin: 0; }
+/* piirrosfiltterin svg ei vie tilaa */
+.svg-defs { position: absolute; }
 
 :focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
 
@@ -417,11 +419,14 @@ main { position: relative; }
 }
 
 .project h3 { font-size: var(--step-1); font-weight: 800; }
+.project h3 a { color: var(--text); text-decoration: none; }
+.project h3 a:hover { color: var(--purple); text-decoration: underline; }
 .project p { margin: 0; color: var(--muted); max-width: 54ch; }
 
 .status { font-size: var(--step--1); font-weight: 700; white-space: nowrap; text-align: right; }
 .status.note { font-size: 1.15rem; }
 a.status { color: var(--purple); }
+.status:not(.note) { color: var(--muted); }
 
 /* työkalut + linkit */
 .split {
@@ -434,6 +439,7 @@ a.status { color: var(--purple); }
 .skills div { padding: 12px 0; }
 .skills dt { font-weight: 800; margin-bottom: 2px; }
 .skills dd { margin: 0; color: var(--muted); }
+.more-link { margin: 18px 0 0; font-weight: 700; }
 
 .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .links a {
@@ -503,6 +509,8 @@ a.status { color: var(--purple); }
   .video-small { grid-template-columns: 130px 1fr; }
   /* pitkä nimi rivittyy ikonin viereen eikä sen alle */
   .link-name { width: min-content; }
+  /* luku aina omalle rivilleen nimen alle, ettei rivit oo eri korkuisia */
+  .links .count { flex-basis: 100%; margin-left: 42px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -609,4 +617,54 @@ h1, h2, h3,
   font-weight: 400;
   font-stretch: normal;
   letter-spacing: 0.01em;
+}
+
+/* etusivun uusin video */
+.video-latest {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.video-latest .video-title { margin-top: 0; font-size: var(--step-1); }
+
+/* pieni striimipalkki kun ei olla livenä */
+.stream-last { margin: 0; color: var(--muted); font-size: var(--step--1); }
+.stream-last:empty { display: none; }
+.stream-compact .stream { grid-template-columns: 1fr; }
+.stream-compact .stream-chat { display: none; }
+.stream-compact .stream-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px 22px;
+}
+/* relative eikä static, muuten napin tausta (::before) leviää koko palkkiin */
+.stream-compact .stream-load { position: relative; inset: auto; margin: 0; max-width: 100%; }
+
+/* thief coop ja muut tekstisivut */
+.page-head .note { margin: 14px 0 0; }
+.prose { max-width: 68ch; }
+.prose h2 { font-size: var(--step-2); margin: 44px 0 12px; }
+.prose p { margin: 0 0 12px; color: var(--muted); }
+.prose .lead { margin-top: 0; font-size: var(--step-1); font-weight: 500; color: var(--text); }
+.credits { margin: 0; padding-left: 20px; color: var(--muted); }
+.credits li { padding: 2px 0; }
+.disclaimer { margin-top: 48px !important; font-size: var(--step--1); }
+
+/* setup */
+.gear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
+
+/* easter egg */
+@keyframes logo-spin { to { transform: rotate(720deg); } }
+@keyframes logo-wiggle { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.hero-logo-wrap.spin .hero-logo { animation: logo-spin 1.2s cubic-bezier(0.3, 0.1, 0.2, 1); }
+.hero-logo-wrap.wiggle .hero-logo { animation: logo-wiggle 0.4s ease-in-out; }
+
+@media (max-width: 860px) {
+  .video-latest { grid-template-columns: 1fr; gap: 16px; }
+  .stream-compact .stream-player { aspect-ratio: auto; }
+  .gear { grid-template-columns: 1fr; }
 }

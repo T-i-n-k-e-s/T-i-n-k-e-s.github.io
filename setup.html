@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup - Tinkes</title>
+  <meta name="description" content="Mun striimi- ja pelisetup: kone, näytöt, mikki, VR ja ratti.">
+  <link rel="canonical" href="https://tinkes.fi/setup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:title" content="Setup - Tinkes">
+  <meta property="og:description" content="Mun striimi- ja pelisetup: kone, näytöt, mikki, VR ja ratti.">
+  <meta property="og:url" content="https://tinkes.fi/setup.html">
+  <meta property="og:image" content="https://tinkes.fi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tinkes-logo ja teksti tinkes.fi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="Icon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="Icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="Icon.png">
+  <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- käsin piirretty viiva -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
+    </filter>
+  </svg>
+
+  <div class="topbar" id="topbar">
+    <nav class="topnav wrap">
+      <a href="index.html" class="topnav-name"><img src="Icon.svg" alt="" width="34" height="34">tinkes.fi</a>
+      <div class="topnav-links">
+        <a href="videot.html" data-en="Videos">Videot</a>
+        <a href="thief-coop.html">Thief Coop</a>
+        <a href="setup.html" aria-current="page">Setup</a>
+        <a class="nav-live" id="navLive" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener" hidden data-en="Live now">Live nyt</a>
+        <span class="lang" role="group" aria-label="Kieli / Language">
+          <button type="button" data-lang="fi" aria-pressed="true">FI</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </div>
+    </nav>
+  </div>
+
+  <header>
+
+    <div class="page-head wrap">
+      <img src="Icon.svg" alt="Tinkes logo" width="120" height="120">
+      <div>
+        <h1>Setup</h1>
+        <p class="note note-purple arrow" data-en="updated when something breaks">päivitetään kun jotain hajoaa</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="block">
+      <!-- täytä puuttuvat mallit, merkitty kommentilla -->
+      <dl class="skills gear">
+        <div><dt>PC</dt><dd>AMD Ryzen 7 3700X, NVIDIA GeForce RTX 3060 12 GB, 64 GB RAM</dd></div>
+        <div><dt data-en="Motherboard and case">Emolevy ja kotelo</dt><dd>MPG B550 Gaming Edge WiFi, ASUS TUF Gaming GT501</dd></div>
+        <div><dt data-en="Monitors">Näytöt</dt><dd>Asus, Samsung T24<!-- asusin malli --></dd></div>
+        <div><dt data-en="Audio">Ääni</dt><dd data-en="HyperX QuadCast S mic, headphones">HyperX QuadCast S -mikki, kuulokkeet<!-- kuulokkeiden malli --></dd></div>
+        <div><dt data-en="Streaming">Striimaus</dt><dd>Stream Deck, OBS<!-- stream deckin malli --></dd></div>
+        <div><dt data-en="VR and sim">VR ja sim</dt><dd data-en="Meta Quest 2 (128 GB), racing wheel with shifter">Meta Quest 2 (128 Gt), ratti ja vaihdekeppi<!-- ratin malli --></dd></div>
+        <div><dt data-en="Other">Muut</dt><dd data-en="Drawing tablet, keyboard, USB hub">Piirtopöytä, näppäimistö, USB-hubi<!-- mallit --></dd></div>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <img src="Icon.svg" alt="" width="48" height="48">
+      <span>&copy; <span id="year"></span> Tinkes</span>
+      <details class="privacy">
+        <summary data-en="Privacy">Tietosuoja</summary>
+        <div class="privacy-body">
+          <p><span data-en="This site is run by Rasmus (Tinkes). Contact:">Sivua ylläpitää Rasmus (Tinkes). Yhteydenotot:</span> <a href="https://www.instagram.com/_tinkes_/" target="_blank" rel="noopener">Instagram @_tinkes_</a> <span data-en="or">tai</span> <a href="mailto:rasmus.e.o.salminen@gmail.com">rasmus.e.o.salminen@gmail.com</a></p>
+          <p data-en="The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes.">Sivu on GitHub Pagesissa. GitHub tallentaa kävijöiden IP-osoitteet lokeihinsa tietoturvasyistä.</p>
+          <p data-en="When a page opens, your browser fetches the Twitch live status from decapi.me, so decapi.me sees your IP address. Follower counts, the video list and the last stream time are fetched on GitHub's servers, not by your browser.">Kun sivu avautuu, selaimesi hakee Twitch-live-tilan palvelusta decapi.me, joten decapi.me näkee IP-osoitteesi. Seuraajamäärät, videolista ja viimeisin striimiaika haetaan GitHubin palvelimilla, ei selaimellasi.</p>
+          <p data-en="A YouTube video (youtube-nocookie.com) only loads when you open it, and the Twitch stream on the videos page only when you press Load stream. Twitch's and YouTube's own policies apply then.">YouTube-video (youtube-nocookie.com) latautuu vasta, kun avaat sen, ja Twitch-striimi videot-sivulla vasta, kun painat Lataa striimi -nappia. Silloin niihin pätevät Twitchin ja YouTuben omat käytännöt.</p>
+          <p data-en="Your language choice (fi/en) is saved in your browser's localStorage under the key tinkes-lang. It never leaves your browser. The site sets no cookies and uses no analytics.">Kielivalinta (fi/en) tallentuu selaimesi localStorageen avaimella tinkes-lang. Se ei lähde selaimestasi minnekään. Sivu ei aseta evästeitä eikä käytä analytiikkaa.</p>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
