@@ -1,4 +1,5 @@
 // videolista tulee videos.jsonista ja viimeisin live live.jsonista, github action päivittää molemmat
+// json-haut alkaa /-merkillä, koska 404-sivu näytetään myös syvissä poluissa
 // käsin lisätty video: lisää rivi videos.jsoniin ja kuva thumbs/<id>.webp (16:9)
 
 const LANG_KEY = "tinkes-lang";
@@ -90,7 +91,7 @@ function renderVideos() {
   }
 }
 
-fetch("videos.json")
+fetch("/videos.json")
   .then(res => {
     if (!res.ok) throw new Error(res.status);
     return res.json();
@@ -158,7 +159,7 @@ function showCount(el, count) {
 
 // kaikki luvut follow-counts.jsonista, github action päivittää sen kerran päivässä
 if (document.querySelector("[data-count-source]")) {
-  fetch("follow-counts.json")
+  fetch("/follow-counts.json")
     .then(res => {
       if (!res.ok) throw new Error(res.status);
       return res.json();
@@ -226,7 +227,7 @@ function renderLive() {
   }
 }
 
-fetch("live.json")
+fetch("/live.json")
   .then(res => res.ok ? res.json() : null)
   .then(data => { lastLive = data; })
   .catch(() => {})

@@ -518,7 +518,8 @@ a.status { color: var(--purple); }
 }
 
 /* videot-sivu */
-.topnav-links > a[aria-current="page"] { color: var(--text); font-weight: 700; }
+/* lihavointi ääriviivalla, ettei leveys muutu ja muut linkit siirry sivujen välillä */
+.topnav-links > a[aria-current="page"] { color: var(--text); -webkit-text-stroke: 0.04em currentColor; }
 
 .page-head {
   display: flex;

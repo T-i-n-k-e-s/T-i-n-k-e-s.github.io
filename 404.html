@@ -26,10 +26,15 @@
     <nav class="topnav wrap">
       <a href="/" class="topnav-name"><img src="/Icon.svg" alt="" width="34" height="34">tinkes.fi</a>
       <div class="topnav-links">
-        <a href="/">Etusivu</a>
-        <a href="/videot.html">Videot</a>
+        <a href="/" data-en="Home">Etusivu</a>
+        <a href="/videot.html" data-en="Videos">Videot</a>
         <a href="/thief-coop.html">Thief Coop</a>
         <a href="/setup.html">Setup</a>
+        <a class="nav-live" id="navLive" href="https://www.twitch.tv/tinkes_" target="_blank" rel="noopener" hidden data-en="Live now">Live nyt</a>
+        <span class="lang" role="group" aria-label="Kieli / Language">
+          <button type="button" data-lang="fi" aria-pressed="true">FI</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </span>
       </div>
     </nav>
   </div>
@@ -39,11 +44,11 @@
       <img src="/Icon.svg" alt="Tinkes logo" width="120" height="120">
       <div>
         <h1>404</h1>
-        <p class="hero-role">Sivua ei löytynyt. <span lang="en">Page not found.</span></p>
-        <p class="note arrow">linkki meni rikki</p>
+        <p class="hero-role" data-en="Page not found.">Sivua ei löytynyt.</p>
+        <p class="note arrow" data-en="the link broke">linkki meni rikki</p>
         <div class="hero-actions">
-          <a class="btn btn-main" href="/"><span>Etusivulle / <span lang="en">Home</span></span></a>
-          <a class="btn btn-line" href="/videot.html">Videot ja striimit</a>
+          <a class="btn btn-main" href="/"><span data-en="To the home page">Etusivulle</span></a>
+          <a class="btn btn-line" href="/videot.html" data-en="Videos">Videot</a>
         </div>
       </div>
     </div>
@@ -52,9 +57,10 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <img src="/Icon.svg" alt="" width="48" height="48">
-      <span>&copy; Tinkes</span>
+      <span>&copy; <span id="year"></span> Tinkes</span>
     </div>
   </footer>
 
+  <script src="/script.js"></script>
 </body>
 </html>
