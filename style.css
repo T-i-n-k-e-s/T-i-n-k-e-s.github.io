@@ -533,8 +533,8 @@ a.status { color: var(--purple); }
   grid-template-columns: 1fr 340px;
   gap: 24px;
 }
-.stream-player { aspect-ratio: 16 / 9; }
-.stream-chat { min-height: 100%; }
+/* twitchin evästebannerin napit tarvii ~480 px, player venyy samaan korkeuteen */
+.stream-chat { min-height: 500px; }
 .stream-player, .stream-chat { background: var(--bg-2); border-radius: 6px; }
 .stream iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 6px; }
 
@@ -590,8 +590,9 @@ a.status { color: var(--purple); }
 
 @media (max-width: 860px) {
   .stream { grid-template-columns: 1fr; }
-  .stream-chat { height: 420px; }
-  .stream-chat:has(> .stream-empty) { height: 72px; }
+  .stream-player { aspect-ratio: 16 / 9; }
+  .stream-chat { height: 500px; }
+  .stream-chat:has(> .stream-empty) { height: 72px; min-height: 0; }
   .video-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
