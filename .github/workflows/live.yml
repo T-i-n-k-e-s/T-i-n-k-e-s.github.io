@@ -1,0 +1,38 @@
+# tarkistaa tunnin välein onko twitch live ja tallentaa viimeisimmän live-ajan ja pelin live.jsoniin
+# selain lukee vain live.jsonin, livenä olo tarkistetaan sivulla edelleen decapista
+name: Viimeksi livenä
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: live
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tarkista live
+        run: python3 .github/scripts/live.py
+
+      - name: Committaa ja julkaise jos muuttui
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- live.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live.json
+          git commit -m "Live-tieto päivitetty"
+          git pull --rebase
+          git push
+          # github.tokenilla tehty push ei käynnistä pages-buildia, joten pyydetään se erikseen
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
